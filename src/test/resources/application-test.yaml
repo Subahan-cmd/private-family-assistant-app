@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: private-family-assistant-app
+
+  # Test profile - use MySQL (Testcontainers)
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/family_assistant_test?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+
+  # JPA/Hibernate Configuration
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  # Security
+  security:
+    jwt:
+      secret: test-secret-key-for-testing-purposes
+      expiration: 86400000
+
+  # Threads
+  threads:
+    virtual:
+      enabled: false
+
+logging:
+  level:
+    root: INFO
+    com.syed.private_family_assistant_app: DEBUG
+    org.springframework.security: DEBUG
+
+# Server Configuration
+server:
+  port: 8080
+
